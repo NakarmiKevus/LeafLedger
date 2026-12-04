@@ -1,9 +1,12 @@
 import "./App.css";
+import NavBar from "./components/Navbar";
+import Landing from "./pages/Landing";
 
 function App() {
   return (
-    <div>
-      <h1 className="text-red-200"> hello</h1>
+    <div className="bg-[#EBEFED]">
+      <NavBar />
+      <Landing />
     </div>
   );
 }
