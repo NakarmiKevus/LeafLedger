@@ -1,19 +1,39 @@
+import Button from "./Button";
+import Logo from "../assets/logo.png";
+import { Link, useNavigate } from "react-router-dom";
+
 function NavBar() {
+  const navigate = useNavigate();
+
   return (
-    <nav className="max-w-7xl mx-auto p-4 sm:p-6">
-      <div className="flex justify-between gap-4">
-        <div>
+    <nav className="bg-white">
+      <div className=" max-w-7xl mx-auto p-4 flex justify-between items-center gap-4">
+        <Link
+          to="/"
+          className="flex items-center gap-2 cursor-pointer transition-all duration-300 hover:translate-y-1"
+        >
+          <img src={Logo} alt="logo" className="w-8 h-auto" />
           <p>LeafLedger</p>
+        </Link>
+        <div className="flex justify-between gap-4">
+          <p className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1">
+            Features
+          </p>
+          <p className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1">
+            Transactions
+          </p>
+          <p className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1">
+            Budget planner
+          </p>
+          <p className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1">
+            Cashflow & savings
+          </p>
         </div>
         <div className="flex justify-between gap-4">
-          <p>Features</p>
-          <p>Transactions</p>
-          <p>Budget planner</p>
-          <p>Cashflow & savings</p>
-        </div>
-        <div className="flex justify-between gap-4">
-          <button>Login</button>
-          <button>Open dashboard</button>
+          <Button varient="secondary" onClick={() => navigate("/login")}>
+            Login
+          </Button>
+          <Button onClick={() => navigate("/dashboard")}>Open dashboard</Button>
         </div>
       </div>
     </nav>

@@ -1,8 +1,11 @@
+import Button from "../components/Button";
+import FeatureCard from "../components/FeatureCard";
+
 function Landing() {
   return (
-    <section className="max-w-7xl mx-auto p-4 sm:p-6">
-      <div className="grid grid-cols-2 justify-between gap-8">
-        <div className="flex flex-col gap-6 p-6">
+    <section className="max-w-7xl mx-auto p-4 sm:p-6 flex flex-col gap-6">
+      <div className="grid grid-cols-2 justify-between gap-8 ">
+        <div className="flex flex-col gap-6 p-6 ">
           <h1 className="text-5xl font-semibold">
             Calm clarity for every dollar you earn and spend.
           </h1>
@@ -12,12 +15,8 @@ function Landing() {
             voluptatibus{" "}
           </p>
           <div className="flex gap-4 ">
-            <button className="bg-[#003B1B] px-4 py-2 rounded-xl text-white text-base cursor-pointer">
-              ➜ Open monthly budget
-            </button>
-            <button className="bg-[#ffffff] px-4 py-2 rounded-xl border border-[#717970] cursor-pointer">
-              View expense tracker
-            </button>
+            <Button>➜ Open monthly budget</Button>
+            <Button varient="secondary">View expense tracker</Button>
           </div>
           <hr className="text-neutral-300" />
 
@@ -95,6 +94,8 @@ function Landing() {
         </div>
       </div>
 
+      <hr className="text-neutral-300" />
+
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
           <p className="text-semibold text-3xl">
@@ -107,36 +108,23 @@ function Landing() {
         </div>
 
         <div className="grid grid-cols-3 gap-4">
-          <div className="flex flex-col gap-3 bg-white p-4 rounded-xl">
-            <p>logo</p>
-            <p>Expense & income tracker</p>
-            <p>
-              Log expense or paychecks in second and search or filter your full
-              monthly ledger by type
-            </p>
-            <hr className="text-neutral-300" />
-            <p>Open tracker </p>
-          </div>
-          <div className="flex flex-col gap-3 bg-white p-4 rounded-xl">
-            <p>logo</p>
-            <p>Expense & income tracker</p>
-            <p>
-              Log expense or paychecks in second and search or filter your full
-              monthly ledger by type
-            </p>
-            <hr className="text-neutral-300" />
-            <p>Open tracker </p>
-          </div>
-          <div className="flex flex-col gap-3 bg-white p-4 rounded-xl">
-            <p>logo</p>
-            <p>Expense & income tracker</p>
-            <p>
-              Log expense or paychecks in second and search or filter your full
-              monthly ledger by type
-            </p>
-            <hr className="text-neutral-300" />
-            <p>Open tracker </p>
-          </div>
+          <FeatureCard
+            title="Expense & income tracker"
+            description="Log expenses and paychecks and filter your monthly ledger."
+            linkText="Open tracker"
+          />
+
+          <FeatureCard
+            title="Budget category planner"
+            description="Allocate your monthly income across spending envelopes and adjust limits as your month evolves."
+            linkText="Plan categories"
+          />
+
+          <FeatureCard
+            title="Savings & cashflow"
+            description="Compare six months of income versus spending and watch your emergency and travel goals grow."
+            linkText="View cashflow"
+          />
         </div>
       </div>
     </section>
