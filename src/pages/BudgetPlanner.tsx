@@ -1,6 +1,7 @@
 import Button from "../components/Button";
 import DashboardHead from "../components/DashboardHead";
 import EmptyCard from "../components/EmptyCard";
+import Budget from "../assets/budget.png";
 
 function BudgetPlanner() {
   return (
@@ -11,7 +12,7 @@ function BudgetPlanner() {
       />
       <div className="flex flex-col justify-center p-10">
         <EmptyCard
-          icon="💳"
+          src={Budget}
           title="No budget categories yet"
           description="Create monthly spending envelopes like Groceries, Housing, or Dining to track how much you have left."
           action={

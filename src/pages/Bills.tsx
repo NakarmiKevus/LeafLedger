@@ -1,6 +1,7 @@
 import Button from "../components/Button";
 import DashboardHead from "../components/DashboardHead";
 import EmptyCard from "../components/EmptyCard";
+import Recurring from "../assets/bills.png";
 
 function Bills() {
   return (
@@ -11,7 +12,7 @@ function Bills() {
       />
       <div className="flex flex-col justify-center p-10">
         <EmptyCard
-          icon="💳"
+          src={Recurring}
           title="No recurring bills tracked"
           description="Add rent, utilities, or subscriptions to see what's paid, due soon, or upcoming each month."
           action={

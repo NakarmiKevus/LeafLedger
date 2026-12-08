@@ -1,15 +1,18 @@
 type BudgetProps = {
+  varient?: "primary" | "secondary";
   text: string;
   amount: number;
   desc?: string;
 };
 
-function BudgetCard({ text, amount, desc }: BudgetProps) {
+function BudgetCard({ varient = "primary", text, amount, desc }: BudgetProps) {
   return (
-    <div className="flex flex-col gap-2 bg-neutral-300 rounded-xl px-6 py-4">
-      <p className="text-sm text-slate-700 ">{text}</p>
+    <div
+      className={`flex flex-col gap-2 rounded-xl px-6 py-4 border border-gray-300 ${varient === "primary" ? "bg-[#f5f5f5]" : "bg-white"}`}
+    >
+      <p className="text-sm">{text}</p>
       <p className="text-xl font-semibold">${amount}</p>
-      <p className="text-xl font-semibold">{desc}</p>
+      <p className="text-medium text-gray-600">{desc}</p>
     </div>
   );
 }

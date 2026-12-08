@@ -6,7 +6,7 @@ type FeatureCardProps = {
 
 function FeatureCard({ title, description, linkText }: FeatureCardProps) {
   return (
-    <div className="flex flex-col gap-3 bg-white p-4 rounded-xl border border-gray-200">
+    <div className="flex flex-col gap-3 bg-white p-4 rounded-xl border border-gray-300">
       <p>📊</p>
 
       <h3 className="font-semibold">{title}</h3>

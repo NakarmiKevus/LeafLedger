@@ -2,11 +2,15 @@ import { useState } from "react";
 import Logo from "../assets/logo.png";
 import Button from "../components/Button";
 import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
 function Login() {
   const navigate = useNavigate();
 
   const [toggleBtn, setToggleBtn] = useState("login");
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showSignupPassword, setShowSignupPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   return (
     <div>
@@ -56,14 +60,30 @@ function Login() {
               </div>
               <div className="flex flex-col gap-2">
                 <p className="text-medium text-sm">Password</p>
-                <input
-                  type="password"
-                  placeholder="**********"
-                  className="border  border-gray-200 px-4 py-2 rounded-xl"
-                />
+                <div className="relative">
+                  <input
+                    type={showLoginPassword ? "text" : "password"}
+                    placeholder="**********"
+                    className="w-full border  border-gray-200 px-4 py-2 pr-12 rounded-xl"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowLoginPassword((visible) => !visible)}
+                    aria-label={
+                      showLoginPassword ? "Hide password" : "Show password"
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600"
+                  >
+                    {showLoginPassword ? (
+                      <EyeOff size={20} />
+                    ) : (
+                      <Eye size={20} />
+                    )}
+                  </button>
+                </div>
               </div>
 
-              <Button onClick={() => navigate("/")}>Login</Button>
+              <Button onClick={() => navigate("/dashboard")}>Login</Button>
             </div>
           ) : (
             <div className="flex flex-col gap-4 ">
@@ -82,22 +102,56 @@ function Login() {
               </div>
               <div className="flex flex-col gap-2">
                 <p className="text-medium text-sm">Password</p>
-                <input
-                  type="password"
-                  placeholder="**********"
-                  className="border  border-gray-200 px-4 py-2 rounded-xl"
-                />
+                <div className="relative">
+                  <input
+                    type={showSignupPassword ? "text" : "password"}
+                    placeholder="**********"
+                    className="w-full border  border-gray-200 px-4 py-2 pr-12 rounded-xl"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowSignupPassword((visible) => !visible)}
+                    aria-label={
+                      showSignupPassword ? "Hide password" : "Show password"
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600"
+                  >
+                    {showSignupPassword ? (
+                      <EyeOff size={20} />
+                    ) : (
+                      <Eye size={20} />
+                    )}
+                  </button>
+                </div>
               </div>
               <div className="flex flex-col gap-2">
                 <p className="text-medium text-sm">Confirm password</p>
-                <input
-                  type="password"
-                  placeholder="**********"
-                  className="border  border-gray-200 px-4 py-2 rounded-xl"
-                />
+                <div className="relative">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    placeholder="**********"
+                    className="w-full border  border-gray-200 px-4 py-2 pr-12 rounded-xl"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setShowConfirmPassword((visible) => !visible)
+                    }
+                    aria-label={
+                      showConfirmPassword ? "Hide password" : "Show password"
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600"
+                  >
+                    {showConfirmPassword ? (
+                      <EyeOff size={20} />
+                    ) : (
+                      <Eye size={20} />
+                    )}
+                  </button>
+                </div>
               </div>
 
-              <Button onClick={() => navigate("/")}>Sign Up</Button>
+              <Button onClick={() => navigate("/dashboard")}>Sign Up</Button>
             </div>
           )}
         </div>

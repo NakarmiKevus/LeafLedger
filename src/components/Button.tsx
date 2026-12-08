@@ -18,7 +18,7 @@ function Button({
       className={`px-4 py-2 rounded-xl cursor-pointer transition-all duration-300 hover:translate-y-1 ${
         varient === "primary"
           ? "bg-[#003B1B] text-white"
-          : "bg-white border border-[#717970] text-black"
+          : "bg-white border border-gray-300 text-black"
       } ${className}`}
     >
       {children}

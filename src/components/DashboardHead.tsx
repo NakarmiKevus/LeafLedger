@@ -8,7 +8,7 @@ type DashboardHeadProps = {
 
 function DashboardHead({ title, description }: DashboardHeadProps) {
   return (
-    <div className="flex justify-between bg-white px-6 py-4 border-b border-gray-400">
+    <div className="flex justify-between bg-white px-6 py-4 border-b border-gray-300">
       <div className="flex flex-col">
         <p className="font-semibold text-xl tracking-wide">{title}</p>
         <p className="text-sm text-slate-700">{description}</p>

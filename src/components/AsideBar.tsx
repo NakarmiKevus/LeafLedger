@@ -1,10 +1,16 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Button from "./Button";
 import Logo from "../assets/logo.png";
 
 function AsideBar() {
+  const navClass = ({ isActive }: { isActive: boolean }) =>
+    `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
+      isActive
+        ? "bg-[#e1e9e1] text-[#003B1B] font-semibold"
+        : "text-gray-600 hover:bg-gray-100"
+    }`;
   return (
-    <div className="bg-white w-fit shrink-0 flex flex-col justify-between min-h-screen p-4 border-r border-gray-400">
+    <div className="bg-white w-fit shrink-0 flex flex-col justify-between min-h-screen p-4 border-r border-gray-300">
       <div className="flex flex-col gap-6">
         <Link
           to="/"
@@ -15,11 +21,26 @@ function AsideBar() {
         </Link>
         <Button>✚ Add transaction</Button>
         <div className="flex flex-col gap-4">
-          <Link to="/dashboard">Dashboard</Link>
-          <Link to="/dashboard/transactions">Transactions</Link>
-          <Link to="/dashboard/budgetPlanner">Budget planner</Link>
-          <Link to="/dashboard/cashflow">Cashflow & savings</Link>
-          <Link to="/dashboard/bills">Recurring bills</Link>
+          <NavLink
+            to="/dashboard"
+            end // without end it matches with all other links
+            className={navClass}
+          >
+            Dashboard
+          </NavLink>
+
+          <NavLink to="/dashboard/transactions" className={navClass}>
+            Transactions
+          </NavLink>
+          <NavLink to="/dashboard/budgetPlanner" className={navClass}>
+            Budget planner
+          </NavLink>
+          <NavLink to="/dashboard/cashflow" className={navClass}>
+            Cashflow & savings
+          </NavLink>
+          <NavLink to="/dashboard/bills" className={navClass}>
+            Recurring bills
+          </NavLink>
         </div>
       </div>
       <div className="flex flex-col gap-2 ">

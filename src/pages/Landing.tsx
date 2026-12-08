@@ -41,7 +41,7 @@ function Landing() {
         </div>
 
         <div
-          className="flex flex-col gap-3 p-6 bg-[#ffffff] rounded-xl border border-[#717970]
+          className="flex flex-col gap-3 p-6 bg-[#ffffff] rounded-xl border border-gray-300
         "
         >
           <div className=" flex justify-between items-center">
