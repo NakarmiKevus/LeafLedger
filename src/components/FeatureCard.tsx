@@ -1,7 +1,7 @@
 type FeatureCardProps = {
   title: string;
   description: string;
-  linkText: string;
+  linkText?: string;
 };
 
 function FeatureCard({ title, description, linkText }: FeatureCardProps) {

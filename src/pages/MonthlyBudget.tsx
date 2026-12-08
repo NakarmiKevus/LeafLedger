@@ -1,15 +1,38 @@
+import BudgetCard from "../components/BudgetCard";
 import Button from "../components/Button";
 import DashboardHead from "../components/DashboardHead";
 import EmptyCard from "../components/EmptyCard";
 
 function MonthlyBudget() {
   return (
-    <div className="flex flex-col gap-7 ">
+    <div className="flex flex-col">
       <DashboardHead
         title="Monthly budget"
         description="28 days remaining in December"
       />
-      <div className="flex flex-col justify-center p-10">
+
+      <div className="flex flex-col gap-4 justify-center px-6 py-4 ">
+        <div className="bg-white flex flex-col gap-4 px-10 py-4 rounded-xl">
+          <div>
+            <div className="flex justify-between gap-4">
+              <p className="text-sm text-slate-700 s">
+                Left to spend in December
+              </p>
+              <div className="bg-neutral-300 px-2 py-1 rounded-xl">
+                <p className="text-sm text-slate-700 ">No budget set</p>
+              </div>
+            </div>
+            <h1>$0.00</h1>
+            <progress value={0.0} className="w-full"></progress>
+            <hr className="text-neutral-300" />
+          </div>
+
+          <div className="grid grid-cols-3 gap-4">
+            <BudgetCard text="Monthly income" amount={0.0} />
+            <BudgetCard text="Monthly income" amount={0.0} />
+            <BudgetCard text="Monthly income" amount={0.0} />
+          </div>
+        </div>
         <EmptyCard
           icon="💳"
           title="Your December ledger is empty"
