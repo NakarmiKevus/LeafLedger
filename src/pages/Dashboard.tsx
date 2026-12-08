@@ -1,8 +1,14 @@
+import AsideBar from "../components/AsideBar";
+
+import { Outlet } from "react-router-dom";
 function Dashboard() {
   return (
-    <main className="max-w-7xl mx-auto p-4 sm:p-6">
-      <h1 className="text-3xl font-semibold">Dashboard</h1>
-    </main>
+    <div className="flex h-screen">
+      <AsideBar />
+      <main className="flex flex-col gap-4 w-full">
+        <Outlet />
+      </main>
+    </div>
   );
 }
 
