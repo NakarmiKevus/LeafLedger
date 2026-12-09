@@ -5,15 +5,18 @@ type ButtonProps = {
   varient?: "primary" | "secondary";
   onClick?: () => void;
   className?: string;
+  type?: "button" | "submit";
 };
 function Button({
   children,
   varient = "primary",
   onClick,
   className = "",
+  type = "button",
 }: ButtonProps) {
   return (
     <button
+      type={type}
       onClick={onClick}
       className={`px-4 py-2 rounded-xl cursor-pointer transition-all duration-300 hover:translate-y-1 ${
         varient === "primary"

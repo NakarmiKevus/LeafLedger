@@ -1,9 +1,14 @@
+import { useState } from "react";
 import Button from "../components/Button";
 import DashboardHead from "../components/DashboardHead";
 import EmptyCard from "../components/EmptyCard";
+import Modal from "../components/Modal";
+import BudgetForm from "../components/BudgetForm";
 import Budget from "../assets/budget.png";
 
 function BudgetPlanner() {
+  const [showForm, setShowForm] = useState(false);
+
   return (
     <div className="flex flex-col gap-7 ">
       <DashboardHead
@@ -17,11 +22,20 @@ function BudgetPlanner() {
           description="Create monthly spending envelopes like Groceries, Housing, or Dining to track how much you have left."
           action={
             <>
-              <Button>Create first budget</Button>
+              <Button onClick={() => setShowForm(true)}>
+                Create first budget
+              </Button>
             </>
           }
         />
       </div>
+      <Modal
+        isOpen={showForm}
+        title="Create budget category"
+        onClose={() => setShowForm(false)}
+      >
+        <BudgetForm onClose={() => setShowForm(false)} />
+      </Modal>
     </div>
   );
 }

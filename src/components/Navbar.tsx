@@ -16,18 +16,30 @@ function NavBar() {
           <p>LeafLedger</p>
         </Link>
         <div className="flex justify-between gap-4">
-          <p className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1">
+          <a
+            href="#features"
+            className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
+          >
             Features
-          </p>
-          <p className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1">
+          </a>
+          <Link
+            to="/dashboard/transactions"
+            className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
+          >
             Transactions
-          </p>
-          <p className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1">
+          </Link>
+          <Link
+            to="/dashboard/budgetPlanner"
+            className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
+          >
             Budget planner
-          </p>
-          <p className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1">
+          </Link>
+          <Link
+            to="/dashboard/cashflow"
+            className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
+          >
             Cashflow & savings
-          </p>
+          </Link>
         </div>
         <div className="flex justify-between gap-4">
           <Button varient="secondary" onClick={() => navigate("/login")}>

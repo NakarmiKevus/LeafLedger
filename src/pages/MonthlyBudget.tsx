@@ -1,10 +1,18 @@
+import { useState } from "react";
 import BudgetCard from "../components/BudgetCard";
 import Button from "../components/Button";
 import DashboardHead from "../components/DashboardHead";
 import EmptyCard from "../components/EmptyCard";
+import Modal from "../components/Modal";
+import ProgressBar from "../components/ProgressBar";
+import TransactionForm from "../components/TransactionForm";
+import BudgetForm from "../components/BudgetForm";
 import Dashboard from "../assets/dashboard.png";
 
 function MonthlyBudget() {
+  const [showTransactionForm, setShowTransactionForm] = useState(false);
+  const [showBudgetForm, setShowBudgetForm] = useState(false);
+
   return (
     <div className="flex flex-col">
       <DashboardHead
@@ -23,7 +31,7 @@ function MonthlyBudget() {
             </div>
 
             <h1 className="text-5xl font-bold">$0.00</h1>
-            <progress value={0.0} className="w-full"></progress>
+            <ProgressBar value={0} />
             <hr className="text-neutral-300" />
           </div>
 
@@ -39,12 +47,33 @@ function MonthlyBudget() {
           description="Start by logging your monthly income or first expense, or create your first budget category."
           action={
             <>
-              <Button>Log first transaction</Button>
-              <Button varient="secondary">Create a budget</Button>
+              <Button onClick={() => setShowTransactionForm(true)}>
+                Log first transaction
+              </Button>
+              <Button
+                varient="secondary"
+                onClick={() => setShowBudgetForm(true)}
+              >
+                Create a budget
+              </Button>
             </>
           }
         />
       </div>
+      <Modal
+        isOpen={showTransactionForm}
+        title="Add transaction"
+        onClose={() => setShowTransactionForm(false)}
+      >
+        <TransactionForm onClose={() => setShowTransactionForm(false)} />
+      </Modal>
+      <Modal
+        isOpen={showBudgetForm}
+        title="Create budget category"
+        onClose={() => setShowBudgetForm(false)}
+      >
+        <BudgetForm onClose={() => setShowBudgetForm(false)} />
+      </Modal>
     </div>
   );
 }

@@ -1,10 +1,15 @@
+import { useState } from "react";
 import BudgetCard from "../components/BudgetCard";
 import Button from "../components/Button";
 import DashboardHead from "../components/DashboardHead";
 import EmptyCard from "../components/EmptyCard";
+import Modal from "../components/Modal";
+import TransactionForm from "../components/TransactionForm";
 import Transaction from "../assets/transaction.png";
 
 function Transactions() {
+  const [showForm, setShowForm] = useState(false);
+
   return (
     <div className="flex flex-col gap-7 ">
       <DashboardHead
@@ -38,11 +43,20 @@ function Transactions() {
           description="Every paycheck or purchase you add will appear here with search, sorting, and category filters."
           action={
             <>
-              <Button>Add first transaction</Button>
+              <Button onClick={() => setShowForm(true)}>
+                Add first transaction
+              </Button>
             </>
           }
         />
       </div>
+      <Modal
+        isOpen={showForm}
+        title="Add transaction"
+        onClose={() => setShowForm(false)}
+      >
+        <TransactionForm onClose={() => setShowForm(false)} />
+      </Modal>
     </div>
   );
 }

@@ -1,10 +1,13 @@
+import { Link } from "react-router-dom";
+
 type FeatureCardProps = {
   title: string;
   description: string;
   linkText?: string;
+  to: string;
 };
 
-function FeatureCard({ title, description, linkText }: FeatureCardProps) {
+function FeatureCard({ title, description, linkText, to }: FeatureCardProps) {
   return (
     <div className="flex flex-col gap-3 bg-white p-4 rounded-xl border border-gray-300">
       <p>📊</p>
@@ -15,7 +18,9 @@ function FeatureCard({ title, description, linkText }: FeatureCardProps) {
 
       <hr className="text-neutral-300" />
 
-      <p className="text-sm font-medium cursor-pointer">{linkText} →</p>
+      <Link to={to} className="text-sm font-medium cursor-pointer">
+        {linkText} →
+      </Link>
     </div>
   );
 }

@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import Button from "./Button";
+import Modal from "./Modal";
+import TransactionForm from "./TransactionForm";
 import Logo from "../assets/logo.png";
 
 function AsideBar() {
+  const [showForm, setShowForm] = useState(false);
   const navClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
       isActive
@@ -19,7 +23,7 @@ function AsideBar() {
           <img src={Logo} alt="logo" className="w-8 h-auto" />
           <p>LeafLedger</p>
         </Link>
-        <Button>✚ Add transaction</Button>
+        <Button onClick={() => setShowForm(true)}>✚ Add transaction</Button>
         <div className="flex flex-col gap-4">
           <NavLink
             to="/dashboard"
@@ -53,6 +57,13 @@ function AsideBar() {
           </div>
         </div>
       </div>
+      <Modal
+        isOpen={showForm}
+        title="Add transaction"
+        onClose={() => setShowForm(false)}
+      >
+        <TransactionForm onClose={() => setShowForm(false)} />
+      </Modal>
     </div>
   );
 }
