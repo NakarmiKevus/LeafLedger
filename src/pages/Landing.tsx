@@ -23,7 +23,7 @@ function Landing() {
           <div className="flex gap-4 justify-between">
             <div className="flex flex-col">
               <p className="text-base font-semibold tracking-widest">30 sec</p>
-              <p className="text-slate-700 text-sm">To log an empty</p>
+              <p className="text-slate-700 text-sm">To log an entry</p>
             </div>
             <div className="flex flex-col">
               <p className="text-base font-semibold tracking-widest">
@@ -62,7 +62,7 @@ function Landing() {
             <p>$2,465.60</p>
             <progress value={0.5} className="w-full rounded-xl" />
             <div className="flex justify-between text-sm tracking-wider text-slate-700">
-              <p>$2,184.40 spend</p>
+              <p>$2,184.40 spent</p>
               <p>$4,650.00 budget</p>
             </div>
           </div>
@@ -75,7 +75,7 @@ function Landing() {
               </p>
             </div>
             <div className="bg-[#EBEFED] p-4 rounded-xl flex flex-col gap-2">
-              <p className="text-sm tracking-widest">PLanning savings</p>
+              <p className="text-sm tracking-widest">Planning savings</p>
               <p className="text-2xl font-semibold text-green-900 tracking-wider">
                 $1,800.00
               </p>

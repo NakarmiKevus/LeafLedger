@@ -30,7 +30,7 @@ function Login() {
             <Button
               className="flex-1"
               onClick={() => setToggleBtn("login")}
-              varient={toggleBtn == "login" ? "primary" : "secondary"}
+              varient={toggleBtn === "login" ? "primary" : "secondary"}
             >
               Login
             </Button>
@@ -53,7 +53,7 @@ function Login() {
               <div className="flex flex-col gap-2">
                 <p className="text-medium text-sm">Email address</p>
                 <input
-                  type="text"
+                  type="email"
                   placeholder="alex@example.com"
                   className="border  border-gray-200 px-4 py-2 rounded-xl"
                 />
@@ -95,7 +95,7 @@ function Login() {
               <div className="flex flex-col gap-2">
                 <p className="text-medium text-sm">Email address</p>
                 <input
-                  type="text"
+                  type="email"
                   placeholder="alex@example.com"
                   className="border  border-gray-200 px-4 py-2 rounded-xl"
                 />

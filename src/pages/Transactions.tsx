@@ -21,9 +21,9 @@ function Transactions() {
           />
           <BudgetCard
             varient="secondary"
-            text="Total income received"
+            text="Total expenses paid"
             amount={0.0}
-            desc="No income logged yet"
+            desc="No expenses logged yet"
           />
           <BudgetCard
             varient="secondary"

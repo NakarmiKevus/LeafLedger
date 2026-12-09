@@ -1,4 +1,3 @@
-import "./App.css";
 import Footer from "./components/Footer";
 import NavBar from "./components/Navbar";
 import { BrowserRouter, Route, Routes } from "react-router-dom";

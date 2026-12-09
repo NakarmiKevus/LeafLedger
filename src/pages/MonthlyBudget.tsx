@@ -29,8 +29,8 @@ function MonthlyBudget() {
 
           <div className="grid grid-cols-3 gap-4">
             <BudgetCard text="Monthly income" amount={0.0} />
-            <BudgetCard text="Monthly income" amount={0.0} />
-            <BudgetCard text="Monthly income" amount={0.0} />
+            <BudgetCard text="Monthly spending" amount={0.0} />
+            <BudgetCard text="Planned savings" amount={0.0} />
           </div>
         </div>
         <EmptyCard

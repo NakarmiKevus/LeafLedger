@@ -11,9 +11,9 @@ function Footer() {
         </div>
         <div className="flex gap-4 justify-between text-sm text-slate-700">
           <Link to="/dashboard">Dashboard</Link>
-          <a>Transactions</a>
-          <a>Budget planner</a>
-          <a>Cashflow & savings</a>
+          <Link to="/dashboard/transactions">Transactions</Link>
+          <Link to="/dashboard/budgetPlanner">Budget planner</Link>
+          <Link to="/dashboard/cashflow">Cashflow & savings</Link>
         </div>
       </div>
     </footer>

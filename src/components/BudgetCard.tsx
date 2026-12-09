@@ -11,7 +11,7 @@ function BudgetCard({ varient = "primary", text, amount, desc }: BudgetProps) {
       className={`flex flex-col gap-2 rounded-xl px-6 py-4 border border-gray-300 ${varient === "primary" ? "bg-[#f5f5f5]" : "bg-white"}`}
     >
       <p className="text-sm">{text}</p>
-      <p className="text-xl font-semibold">${amount}</p>
+      <p className="text-xl font-semibold">${amount.toFixed(2)}</p>
       <p className="text-medium text-gray-600">{desc}</p>
     </div>
   );
