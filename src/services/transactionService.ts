@@ -15,6 +15,7 @@ export const addTransaction = async (
     description,
     amount,
     category,
+    createdAt: new Date().toISOString(),
   };
   await addDoc(collection(db, "transactions"), data);
 };

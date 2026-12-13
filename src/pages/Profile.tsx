@@ -73,7 +73,10 @@ function Profile() {
 
           {/* Username */}
           <div className="flex flex-col gap-2">
-            <label htmlFor="username" className="text-sm font-medium text-slate-700">
+            <label
+              htmlFor="username"
+              className="text-sm font-medium text-slate-700"
+            >
               Username
             </label>
             <input

@@ -5,4 +5,5 @@ export type Transaction = {
   description: string;
   amount: number;
   category: "Housing" | "Groceries" | "Dining" | "Transport" | "Other";
+  createdAt?: string;
 };
