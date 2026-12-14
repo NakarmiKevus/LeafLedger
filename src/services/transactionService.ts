@@ -1,4 +1,12 @@
-import { collection, addDoc, query, where, getDocs } from "firebase/firestore";
+import {
+  doc,
+  collection,
+  addDoc,
+  query,
+  where,
+  getDocs,
+  deleteDoc,
+} from "firebase/firestore";
 import { db } from "../SDK/firebase";
 import type { Transaction } from "../types/transaction";
 
@@ -7,7 +15,14 @@ export const addTransaction = async (
   type: "Expense" | "Income",
   description: string,
   amount: number,
-  category: "Housing" | "Groceries" | "Dining" | "Transport" | "Other",
+  category:
+    | "Housing"
+    | "Groceries"
+    | "Dining"
+    | "Transport"
+    | "Salary"
+    | "Other",
+  date: string,
 ) => {
   const data = {
     userId,
@@ -15,6 +30,7 @@ export const addTransaction = async (
     description,
     amount,
     category,
+    date,
     createdAt: new Date().toISOString(),
   };
   await addDoc(collection(db, "transactions"), data);
@@ -32,4 +48,8 @@ export const getTransactions = async (userId: string) => {
     id: document.id,
     ...document.data(),
   })) as Transaction[];
+};
+
+export const deleteTransaction = async (transactionId: string) => {
+  await deleteDoc(doc(db, "transactions", transactionId));
 };

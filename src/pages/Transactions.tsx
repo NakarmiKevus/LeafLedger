@@ -20,6 +20,7 @@ import {
   ArrowUpDown,
   ArrowUpRight,
   Search,
+  Trash,
   Wallet,
 } from "lucide-react";
 
@@ -144,16 +145,25 @@ function Transactions() {
     setSortBy((current) => (current === "Latest" ? "Oldest" : "Latest"));
   };
 
+  // Delete transaction
   const handleDelete = async (transactionId: string) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this transaction?",
+    );
+
+    if (!confirmDelete) return;
+
     try {
       await deleteTransaction(transactionId);
 
       setTransactions((prev) =>
         prev.filter((transaction) => transaction.id !== transactionId),
       );
+
       alert("Successfully deleted transaction!");
     } catch (err) {
       console.log("Error deleting transaction!!!", err);
+      alert("Failed to delete transaction. Please try again.");
     }
   };
 
@@ -213,6 +223,7 @@ function Transactions() {
                 <h2 className="font-semibold text-[#003B1B]">
                   Your transactions
                 </h2>
+
                 <span className="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">
                   {visibleTransactions.length}
                   {visibleTransactions.length !== transactions.length
@@ -257,7 +268,7 @@ function Transactions() {
             </div>
 
             {/* Transactions Table */}
-            <div className="overflow-hidden rounded-b-2xl">
+            <div className="overflow-x-auto rounded-b-2xl">
               <table className="w-full text-left text-sm">
                 <thead className="bg-neutral-50/80 border-b border-gray-200 text-[11px] uppercase tracking-wider text-gray-500">
                   <tr>
@@ -284,7 +295,9 @@ function Transactions() {
                       Amount
                     </th>
                     <th className="px-6 py-3 font-semibold">Category</th>
-                    <th className="px-6 py-3 font-semibold">Delete</th>
+                    <th className="px-6 py-3 font-semibold text-center">
+                      Delete
+                    </th>
                   </tr>
                 </thead>
 
@@ -292,7 +305,7 @@ function Transactions() {
                   {visibleTransactions.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={5}
+                        colSpan={6}
                         className="px-6 py-10 text-center text-gray-500"
                       >
                         No transactions match your filters.
@@ -348,13 +361,16 @@ function Transactions() {
                             </span>
                           </td>
 
-                          <Button
-                            onClick={() => handleDelete(transaction.id)}
-                            varient="secondary"
-                            className="text-red-400"
-                          >
-                            Delete
-                          </Button>
+                          <td className="px-6 py-3 text-center">
+                            <Button
+                              onClick={() => handleDelete(transaction.id)}
+                              varient="secondary"
+                              className="text-red-400 flex items-center justify-center gap-2"
+                            >
+                              <Trash className="w-4 h-4" />
+                              Delete
+                            </Button>
+                          </td>
                         </tr>
                       );
                     })

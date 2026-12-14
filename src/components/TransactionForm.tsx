@@ -14,9 +14,16 @@ function TransactionForm({ onClose }: TransactionFormProps) {
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState<
-    "Housing" | "Groceries" | "Dining" | "Transport" | "Other"
+    "Housing" | "Groceries" | "Dining" | "Transport" | "Salary" | "Other"
   >("Groceries");
+  const [date, setDate] = useState(() => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
 
+    return `${year}-${month}-${day}`;
+  });
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -32,6 +39,7 @@ function TransactionForm({ onClose }: TransactionFormProps) {
         description,
         Number(amount),
         category,
+        date,
       );
       alert("Transaction added successfully");
       onClose();
@@ -93,6 +101,7 @@ function TransactionForm({ onClose }: TransactionFormProps) {
                   | "Housing"
                   | "Dining"
                   | "Transport"
+                  | "Salary"
                   | "Other",
               )
             }
@@ -102,6 +111,7 @@ function TransactionForm({ onClose }: TransactionFormProps) {
             <option>Housing</option>
             <option>Dining</option>
             <option>Transport</option>
+            <option>Salary</option>
             <option>Other</option>
           </select>
         </div>
@@ -110,6 +120,8 @@ function TransactionForm({ onClose }: TransactionFormProps) {
           <input
             type="date"
             required
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
             className="w-full border border-gray-200 px-4 py-2 rounded-xl"
           />
         </div>

@@ -4,6 +4,13 @@ export type Transaction = {
   type: "Expense" | "Income";
   description: string;
   amount: number;
-  category: "Housing" | "Groceries" | "Dining" | "Transport" | "Other";
+  category:
+    | "Housing"
+    | "Groceries"
+    | "Dining"
+    | "Transport"
+    | "Salary"
+    | "Other";
+  date?: string;
   createdAt?: string;
 };
