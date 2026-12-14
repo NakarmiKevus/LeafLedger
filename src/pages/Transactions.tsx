@@ -8,9 +8,20 @@ import TransactionForm from "../components/TransactionForm";
 import Dropdown, { type DropdownOption } from "../components/Dropdown";
 import TransactionImage from "../assets/transaction.png";
 import { useAuth } from "../context/useAuth";
-import { getTransactions } from "../services/transactionService";
+import {
+  deleteTransaction,
+  getTransactions,
+} from "../services/transactionService";
 import type { Transaction } from "../types/transaction";
-import { ArrowDownRight, ArrowUpRight, Wallet } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowUp,
+  ArrowUpDown,
+  ArrowUpRight,
+  Search,
+  Wallet,
+} from "lucide-react";
 
 type TypeFilter = "All" | "Income" | "Expense";
 type SortOption = "Latest" | "Oldest" | "Highest" | "Lowest";
@@ -22,14 +33,42 @@ const typeFilterOptions: DropdownOption<TypeFilter>[] = [
 ];
 
 const sortOptions: DropdownOption<SortOption>[] = [
-  { value: "Latest", label: "Latest first" },
-  { value: "Oldest", label: "Oldest first" },
+  { value: "Latest", label: "Latest date first" },
+  { value: "Oldest", label: "Oldest date first" },
   { value: "Highest", label: "Highest amount" },
   { value: "Lowest", label: "Lowest amount" },
 ];
 
-const getCreatedAt = (transaction: Transaction) =>
-  transaction.createdAt ? new Date(transaction.createdAt).getTime() : 0;
+// Use the transaction's own date, falling back to when it was created.
+const getTransactionTimestamp = (transaction: Transaction) => {
+  if (transaction.date) {
+    const time = new Date(`${transaction.date}T00:00:00`).getTime();
+
+    if (!Number.isNaN(time)) {
+      return time;
+    }
+  }
+
+  return transaction.createdAt ? new Date(transaction.createdAt).getTime() : 0;
+};
+
+const formatTransactionDate = (transaction: Transaction) => {
+  if (!transaction.date) {
+    return "—";
+  }
+
+  const date = new Date(`${transaction.date}T00:00:00`);
+
+  if (Number.isNaN(date.getTime())) {
+    return transaction.date;
+  }
+
+  return date.toLocaleDateString(undefined, {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
 
 function Transactions() {
   const { user } = useAuth();
@@ -39,6 +78,7 @@ function Transactions() {
   const [loading, setLoading] = useState(true);
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("All");
   const [sortBy, setSortBy] = useState<SortOption>("Latest");
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const fetchTransactions = async () => {
@@ -75,24 +115,47 @@ function Transactions() {
   // Calculate net cashflow
   const netCashflow = totalIncome - totalExpenses;
 
-  // Apply the type filter, then sort the visible transactions
+  // Apply the type and description filters, then sort the visible transactions
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+
   const visibleTransactions = transactions
     .filter(
+      (transaction) => typeFilter === "All" || transaction.type === typeFilter,
+    )
+    .filter(
       (transaction) =>
-        typeFilter === "All" || transaction.type === typeFilter,
+        normalizedSearch === "" ||
+        transaction.description.toLowerCase().includes(normalizedSearch),
     )
     .sort((a, b) => {
       switch (sortBy) {
         case "Oldest":
-          return getCreatedAt(a) - getCreatedAt(b);
+          return getTransactionTimestamp(a) - getTransactionTimestamp(b);
         case "Highest":
           return b.amount - a.amount;
         case "Lowest":
           return a.amount - b.amount;
         default:
-          return getCreatedAt(b) - getCreatedAt(a);
+          return getTransactionTimestamp(b) - getTransactionTimestamp(a);
       }
     });
+
+  const toggleDateSort = () => {
+    setSortBy((current) => (current === "Latest" ? "Oldest" : "Latest"));
+  };
+
+  const handleDelete = async (transactionId: string) => {
+    try {
+      await deleteTransaction(transactionId);
+
+      setTransactions((prev) =>
+        prev.filter((transaction) => transaction.id !== transactionId),
+      );
+      alert("Successfully deleted transaction!");
+    } catch (err) {
+      console.log("Error deleting transaction!!!", err);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-7">
@@ -150,9 +213,29 @@ function Transactions() {
                 <h2 className="font-semibold text-[#003B1B]">
                   Your transactions
                 </h2>
+                <span className="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">
+                  {visibleTransactions.length}
+                  {visibleTransactions.length !== transactions.length
+                    ? ` of ${transactions.length}`
+                    : ""}{" "}
+                  {transactions.length === 1 ? "entry" : "entries"}
+                </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 w-4 h-4 -translate-y-1/2 text-gray-400" />
+
+                  <input
+                    type="search"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    placeholder="Search descriptions..."
+                    aria-label="Search transactions by description"
+                    className="w-56 rounded-xl border border-gray-300 bg-white py-2 pl-9 pr-4 text-sm text-black placeholder:text-gray-400 transition-colors focus:border-[#003B1B] focus:outline-none"
+                  />
+                </div>
+
                 <Dropdown
                   label="Type"
                   value={typeFilter}
@@ -167,14 +250,6 @@ function Transactions() {
                   onChange={setSortBy}
                 />
 
-                <span className="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">
-                  {visibleTransactions.length}
-                  {visibleTransactions.length !== transactions.length
-                    ? ` of ${transactions.length}`
-                    : ""}{" "}
-                  {transactions.length === 1 ? "entry" : "entries"}
-                </span>
-
                 <Button onClick={() => setShowForm(true)}>
                   + Add transaction
                 </Button>
@@ -187,11 +262,29 @@ function Transactions() {
                 <thead className="bg-neutral-50/80 border-b border-gray-200 text-[11px] uppercase tracking-wider text-gray-500">
                   <tr>
                     <th className="px-6 py-3 font-semibold">Type</th>
+                    <th className="px-6 py-3 font-semibold">
+                      <button
+                        type="button"
+                        onClick={toggleDateSort}
+                        title="Sort by date"
+                        className="inline-flex items-center gap-1 uppercase tracking-wider cursor-pointer transition-colors hover:text-[#003B1B]"
+                      >
+                        Date
+                        {sortBy === "Latest" ? (
+                          <ArrowDown className="w-3.5 h-3.5" />
+                        ) : sortBy === "Oldest" ? (
+                          <ArrowUp className="w-3.5 h-3.5" />
+                        ) : (
+                          <ArrowUpDown className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    </th>
                     <th className="px-6 py-3 font-semibold">Description</th>
                     <th className="px-6 py-3 font-semibold text-right">
                       Amount
                     </th>
                     <th className="px-6 py-3 font-semibold">Category</th>
+                    <th className="px-6 py-3 font-semibold">Delete</th>
                   </tr>
                 </thead>
 
@@ -199,7 +292,7 @@ function Transactions() {
                   {visibleTransactions.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={4}
+                        colSpan={5}
                         className="px-6 py-10 text-center text-gray-500"
                       >
                         No transactions match your filters.
@@ -232,6 +325,10 @@ function Transactions() {
                             </span>
                           </td>
 
+                          <td className="px-6 py-3 whitespace-nowrap tabular-nums text-gray-600">
+                            {formatTransactionDate(transaction)}
+                          </td>
+
                           <td className="px-6 py-3 font-medium text-gray-800">
                             {transaction.description}
                           </td>
@@ -250,6 +347,14 @@ function Transactions() {
                               {transaction.category}
                             </span>
                           </td>
+
+                          <Button
+                            onClick={() => handleDelete(transaction.id)}
+                            varient="secondary"
+                            className="text-red-400"
+                          >
+                            Delete
+                          </Button>
                         </tr>
                       );
                     })
