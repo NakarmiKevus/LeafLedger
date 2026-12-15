@@ -6,6 +6,7 @@ type ButtonProps = {
   onClick?: () => void;
   className?: string;
   type?: "button" | "submit";
+  disabled?: boolean;
 };
 function Button({
   children,
@@ -13,11 +14,13 @@ function Button({
   onClick,
   className = "",
   type = "button",
+  disabled = false,
 }: ButtonProps) {
   return (
     <button
       type={type}
       onClick={onClick}
+      disabled={disabled}
       className={`px-4 py-2 rounded-xl cursor-pointer transition-all duration-300 hover:translate-y-1 ${
         varient === "primary"
           ? "bg-[#003B1B] text-white"

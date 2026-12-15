@@ -81,6 +81,9 @@ function Transactions() {
   const [sortBy, setSortBy] = useState<SortOption>("Latest");
   const [searchTerm, setSearchTerm] = useState("");
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const transactionsPerPage = 5;
+
   useEffect(() => {
     const fetchTransactions = async () => {
       if (!user) {
@@ -145,6 +148,17 @@ function Transactions() {
     setSortBy((current) => (current === "Latest" ? "Oldest" : "Latest"));
   };
 
+  const totalPages = Math.ceil(
+    visibleTransactions.length / transactionsPerPage,
+  );
+
+  const startIndex = (currentPage - 1) * transactionsPerPage;
+
+  const currentTransactions = visibleTransactions.slice(
+    startIndex,
+    startIndex + transactionsPerPage,
+  );
+
   // Delete transaction
   const handleDelete = async (transactionId: string) => {
     const confirmDelete = window.confirm(
@@ -168,7 +182,7 @@ function Transactions() {
   };
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col ">
       <DashboardHead
         title="Expense & income tracker"
         description={`${transactions.length} entries recorded`}
@@ -294,10 +308,8 @@ function Transactions() {
                     <th className="px-6 py-3 font-semibold text-right">
                       Amount
                     </th>
-                    <th className="px-6 py-3 font-semibold">Category</th>
-                    <th className="px-6 py-3 font-semibold text-center">
-                      Delete
-                    </th>
+                    <th className="px-6 py-3 font-semibold ">Category</th>
+                    <th className="px-12 py-3 font-semibold">Delete</th>
                   </tr>
                 </thead>
 
@@ -312,7 +324,7 @@ function Transactions() {
                       </td>
                     </tr>
                   ) : (
-                    visibleTransactions.map((transaction) => {
+                    currentTransactions.map((transaction) => {
                       const isIncome = transaction.type === "Income";
 
                       return (
@@ -348,7 +360,7 @@ function Transactions() {
 
                           <td
                             className={`px-6 py-3 text-right font-semibold tabular-nums ${
-                              isIncome ? "text-emerald-700" : "text-gray-900"
+                              isIncome ? "text-emerald-700" : "text-red-400"
                             }`}
                           >
                             {isIncome ? "+" : "-"}$
@@ -377,6 +389,27 @@ function Transactions() {
                   )}
                 </tbody>
               </table>
+              {totalPages > 1 && (
+                <div className="flex items-center justify-between px-6 py-4 border-t border-gray-200">
+                  <Button
+                    varient="secondary"
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage((prev) => prev - 1)}
+                  >
+                    Previous
+                  </Button>
+                  <p>
+                    Page {currentPage} of {totalPages}
+                  </p>
+                  <Button
+                    varient="secondary"
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage((prev) => prev + 1)}
+                  >
+                    Next
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
         )}
