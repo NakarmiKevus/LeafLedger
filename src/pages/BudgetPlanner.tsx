@@ -12,19 +12,16 @@ import type { Budget } from "../types/budget";
 import type { Transaction } from "../types/transaction";
 import { Trash } from "lucide-react";
 import BudgetCard from "../components/BudgetCard";
+import { useDate } from "../context/useDate";
 
 function BudgetPlanner() {
   const { user } = useAuth();
+  const { selectedMonth, selectedYear } = useDate();
 
   const [showForm, setShowForm] = useState(false);
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
-
-  // Get current month and year
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -47,7 +44,7 @@ function BudgetPlanner() {
         // Show budgets for the current month only
         const currentBudgets = budgetData.filter(
           (budget) =>
-            budget.month === currentMonth && budget.year === currentYear,
+            budget.month === selectedMonth && budget.year === selectedYear,
         );
 
         setBudgets(currentBudgets);
@@ -60,7 +57,7 @@ function BudgetPlanner() {
     };
 
     fetchData();
-  }, [user, showForm]);
+  }, [user, showForm, selectedMonth, selectedYear]);
 
   const handleDelete = async (budgetId: string) => {
     try {
@@ -79,7 +76,7 @@ function BudgetPlanner() {
         return false;
       }
       const [year, month] = transaction.date.split("-").map(Number);
-      return month === currentMonth && year === currentYear;
+      return month === selectedMonth && year === selectedYear;
     })
     .reduce((total, transaction) => total + transaction.amount, 0);
 

@@ -23,6 +23,7 @@ import {
   Trash,
   Wallet,
 } from "lucide-react";
+import { useDate } from "../context/useDate";
 
 type TypeFilter = "All" | "Income" | "Expense";
 type SortOption = "Latest" | "Oldest" | "Highest" | "Lowest";
@@ -73,6 +74,7 @@ const formatTransactionDate = (transaction: Transaction) => {
 
 function Transactions() {
   const { user } = useAuth();
+  const { selectedMonth, selectedYear } = useDate();
 
   const [showForm, setShowForm] = useState(false);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -104,15 +106,24 @@ function Transactions() {
     };
 
     fetchTransactions();
-  }, [user, showForm]);
+  }, [user, showForm, selectedMonth, selectedYear]);
 
   // Calculate total income
-  const totalIncome = transactions
+  const filteredTransactions = transactions.filter((transaction) => {
+    if (!transaction.date) return false;
+
+    const [year, month] = transaction.date.split("-").map(Number);
+
+    return month === selectedMonth && year === selectedYear;
+  });
+
+  // Calculate total income
+  const totalIncome = filteredTransactions
     .filter((transaction) => transaction.type === "Income")
     .reduce((total, transaction) => total + transaction.amount, 0);
 
   // Calculate total expenses
-  const totalExpenses = transactions
+  const totalExpenses = filteredTransactions
     .filter((transaction) => transaction.type === "Expense")
     .reduce((total, transaction) => total + transaction.amount, 0);
 
@@ -122,7 +133,7 @@ function Transactions() {
   // Apply the type and description filters, then sort the visible transactions
   const normalizedSearch = searchTerm.trim().toLowerCase();
 
-  const visibleTransactions = transactions
+  const visibleTransactions = filteredTransactions
     .filter(
       (transaction) => typeFilter === "All" || transaction.type === typeFilter,
     )
