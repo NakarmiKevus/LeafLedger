@@ -10,9 +10,11 @@ import { useAuth } from "../context/useAuth";
 import {
   deleteSavingGoals,
   getSavingGoals,
+  updateSavingGoal,
 } from "../services/savingGoalService";
 import type { SavingGoal } from "../types/savingGoals";
 import { Trash } from "lucide-react";
+import AddSavingAmountForm from "../components/AddSavingAmountForm";
 
 function Cashflow() {
   const { user } = useAuth();
@@ -20,6 +22,9 @@ function Cashflow() {
 
   const [savingGoals, setSavingGoals] = useState<SavingGoal[]>([]);
   const [loading, setLoading] = useState(false);
+
+  // which individual selected goal
+  const [selectedGoal, setSelectedGoal] = useState<SavingGoal | null>(null);
 
   useEffect(() => {
     const fetchingSavingGoals = async () => {
@@ -46,6 +51,30 @@ function Cashflow() {
     (total, goal) => total + goal.savedAmount,
     0,
   );
+
+  const handleAddMoney = async (amount: number) => {
+    if (!selectedGoal) return;
+
+    try {
+      const newAmount = selectedGoal.savedAmount + amount;
+
+      await updateSavingGoal(selectedGoal.id, newAmount);
+
+      setSavingGoals((prev) =>
+        prev.map((goal) =>
+          goal.id === selectedGoal.id
+            ? { ...goal, savedAmount: newAmount }
+            : goal,
+        ),
+      );
+
+      setSelectedGoal(null);
+      alert("Money added successfully!");
+    } catch (error) {
+      console.log("Error adding money:", error);
+      alert("Failed to add money.");
+    }
+  };
 
   const handleDelete = async (savingGoalId: string) => {
     try {
@@ -139,14 +168,19 @@ function Cashflow() {
                         Target date: {goal.targetDate}
                       </p>
                     )}
-                    <Button
-                      varient="secondary"
-                      className="text-red-400 flex justify-center item-center gap-6"
-                      onClick={() => handleDelete(goal.id)}
-                    >
-                      <Trash className="w-4 h-auto" />
-                      Delete
-                    </Button>
+                    <div className="flex justify-between">
+                      <Button onClick={() => setSelectedGoal(goal)}>
+                        Add money
+                      </Button>
+                      <Button
+                        varient="secondary"
+                        className="text-red-400 flex justify-center item-center gap-6"
+                        onClick={() => handleDelete(goal.id)}
+                      >
+                        <Trash className="w-4 h-auto" />
+                        Delete
+                      </Button>
+                    </div>
                   </div>
                 );
               })}
@@ -160,6 +194,22 @@ function Cashflow() {
         onClose={() => setShowForm(false)}
       >
         <SavingPotForm onClose={() => setShowForm(false)} />
+      </Modal>
+
+      <Modal
+        isOpen={selectedGoal !== null}
+        title="Add money to saving pot"
+        onClose={() => setSelectedGoal(null)}
+      >
+        {selectedGoal && (
+          <AddSavingAmountForm
+            remainingAmount={
+              selectedGoal.targetAmount - selectedGoal.savedAmount
+            }
+            onClose={() => setSelectedGoal(null)}
+            onAdd={handleAddMoney}
+          />
+        )}
       </Modal>
     </div>
   );

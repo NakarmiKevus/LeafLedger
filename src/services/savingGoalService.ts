@@ -6,6 +6,7 @@ import {
   getDocs,
   deleteDoc,
   doc,
+  updateDoc,
 } from "firebase/firestore";
 import { db } from "../SDK/firebase";
 import type { SavingGoal } from "../types/savingGoals";
@@ -39,4 +40,13 @@ export async function getSavingGoals(userId: string) {
 
 export const deleteSavingGoals = async (savingGoalId: string) => {
   await deleteDoc(doc(db, "savingGoals", savingGoalId));
+};
+
+export const updateSavingGoal = async (
+  savingGoalId: string,
+  savedAmount: number,
+) => {
+  await updateDoc(doc(db, "savingGoals", savingGoalId), {
+    savedAmount,
+  });
 };
