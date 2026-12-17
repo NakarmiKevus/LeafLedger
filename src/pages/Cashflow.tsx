@@ -7,8 +7,12 @@ import SavingPotForm from "../components/SavingPotForm";
 import Saving from "../assets/saving.png";
 
 import { useAuth } from "../context/useAuth";
-import { getSavingGoals } from "../services/savingGoalService";
+import {
+  deleteSavingGoals,
+  getSavingGoals,
+} from "../services/savingGoalService";
 import type { SavingGoal } from "../types/savingGoals";
+import { Trash } from "lucide-react";
 
 function Cashflow() {
   const { user } = useAuth();
@@ -42,6 +46,17 @@ function Cashflow() {
     (total, goal) => total + goal.savedAmount,
     0,
   );
+
+  const handleDelete = async (savingGoalId: string) => {
+    try {
+      await deleteSavingGoals(savingGoalId);
+      setSavingGoals((prev) => prev.filter((goal) => goal.id !== savingGoalId));
+      alert("Saving goal deleted successfully");
+    } catch (err) {
+      console.log("Error deleting saving goals", err);
+      alert("Failed to delete saiving goal");
+    }
+  };
 
   return (
     <div className="flex flex-col gap-7 ">
@@ -124,6 +139,14 @@ function Cashflow() {
                         Target date: {goal.targetDate}
                       </p>
                     )}
+                    <Button
+                      varient="secondary"
+                      className="text-red-400 flex justify-center item-center gap-6"
+                      onClick={() => handleDelete(goal.id)}
+                    >
+                      <Trash className="w-4 h-auto" />
+                      Delete
+                    </Button>
                   </div>
                 );
               })}
