@@ -15,6 +15,7 @@ import {
 import type { SavingGoal } from "../types/savingGoals";
 import { Trash } from "lucide-react";
 import AddSavingAmountForm from "../components/AddSavingAmountForm";
+import BudgetCard from "../components/BudgetCard";
 
 function Cashflow() {
   const { user } = useAuth();
@@ -23,7 +24,6 @@ function Cashflow() {
   const [savingGoals, setSavingGoals] = useState<SavingGoal[]>([]);
   const [loading, setLoading] = useState(false);
 
-  // which individual selected goal
   const [selectedGoal, setSelectedGoal] = useState<SavingGoal | null>(null);
 
   useEffect(() => {
@@ -87,13 +87,25 @@ function Cashflow() {
     }
   };
 
+  const totalGoalAmount = savingGoals.reduce(
+    (total, goal) => total + goal.targetAmount,
+    0,
+  );
+  const totalTargetAmtLeft = totalGoalAmount - totalSaving;
+
+  const totalSavingGoals = savingGoals.length;
   return (
     <div className="flex flex-col gap-7 ">
       <DashboardHead
         title="Savings & cashflow overview"
         description="No saving pots or cashflow history yet"
       />
-      <div className="flex flex-col justify-center p-10">
+      <div className="flex flex-col gap-5 px-10">
+        <h2 className="text-xl font-semibold text-gray-800">
+          Cashflow overview
+        </h2>
+      </div>
+      <div className="flex flex-col justify-center gap-4 px-10 ">
         {loading ? (
           <p>Loading saving goals</p>
         ) : savingGoals.length === 0 ? (
@@ -102,88 +114,114 @@ function Cashflow() {
             title="Create your first saving pot"
             description="Set a target for an emergency fund, upcoming trip, or big purchase and add or withdraw money anytime."
             action={
-              <>
-                <Button onClick={() => setShowForm(true)}>
-                  Create saving pot
-                </Button>
-              </>
+              <Button onClick={() => setShowForm(true)}>
+                Create saving pot
+              </Button>
             }
           />
         ) : (
           <>
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="text-sm text-gray-500">Total savings</p>
-                <h2 className="text-2xl font-semibold">
-                  ${totalSaving.toFixed(2)}
-                </h2>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <BudgetCard
+                varient="secondary"
+                text="Total Saving"
+                amount={totalSaving}
+                desc="Total saving amount received"
+              />
 
-              <Button onClick={() => setShowForm(true)}>
-                + Create saving pot
-              </Button>
+              <BudgetCard
+                varient="secondary"
+                text="Total Goal Amount"
+                amount={totalGoalAmount}
+                desc="Total amount saved"
+              />
+
+              <BudgetCard
+                varient="secondary"
+                text="Remaining Target Amount"
+                amount={totalTargetAmtLeft}
+                desc="Remaining amount to hit target amount"
+              />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {savingGoals.map((goal) => {
-                const progress =
-                  goal.targetAmount > 0
-                    ? (goal.savedAmount / goal.targetAmount) * 100
-                    : 0;
+            <div className="flex flex-col gap-4 bg-gradient-to-r from-[#f4f9f5] to-white border-gray-200 rounded-2xl shadow-sm px-8 py-4">
+              <div className="flex justify-between">
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-800">
+                    Saving goals
+                  </h2>
+                  <span className="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">
+                    {totalSavingGoals} entities
+                  </span>
+                </div>
+                <Button onClick={() => setShowForm(true)}>
+                  + Create saving pot
+                </Button>
+              </div>
 
-                return (
-                  <div
-                    key={goal.id}
-                    className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm flex flex-col gap-4"
-                  >
-                    <h3 className="font-semibold text-gray-800">{goal.name}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {savingGoals.map((goal) => {
+                  const progress =
+                    goal.targetAmount > 0
+                      ? (goal.savedAmount / goal.targetAmount) * 100
+                      : 0;
 
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-500">Saved</span>
-                      <span className="font-semibold">
-                        ${goal.savedAmount.toFixed(2)} / $
-                        {goal.targetAmount.toFixed(2)}
-                      </span>
+                  return (
+                    <div
+                      key={goal.id}
+                      className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm flex flex-col gap-4"
+                    >
+                      <h3 className="font-semibold text-gray-800">
+                        {goal.name}
+                      </h3>
+
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-500">Saved</span>
+                        <span className="font-semibold">
+                          ${goal.savedAmount.toFixed(2)} / $
+                          {goal.targetAmount.toFixed(2)}
+                        </span>
+                      </div>
+
+                      <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+                        <div
+                          className="bg-[#037388] h-2 rounded-full"
+                          style={{ width: `${Math.min(progress, 100)}%` }}
+                        />
+                      </div>
+
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-500">
+                          {progress.toFixed(0)}% completed
+                        </span>
+                        <span className="font-semibold text-[#037388]">
+                          ${(goal.targetAmount - goal.savedAmount).toFixed(2)}{" "}
+                          left
+                        </span>
+                      </div>
+
+                      {goal.targetDate && (
+                        <p className="text-xs text-gray-500">
+                          Target date: {goal.targetDate}
+                        </p>
+                      )}
+                      <div className="flex justify-between">
+                        <Button onClick={() => setSelectedGoal(goal)}>
+                          Add money
+                        </Button>
+                        <Button
+                          varient="secondary"
+                          className="text-red-400 flex justify-center item-center gap-6"
+                          onClick={() => handleDelete(goal.id)}
+                        >
+                          <Trash className="w-4 h-auto" />
+                          Delete
+                        </Button>
+                      </div>
                     </div>
-
-                    <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
-                      <div
-                        className="bg-[#037388] h-2 rounded-full"
-                        style={{ width: `${Math.min(progress, 100)}%` }}
-                      />
-                    </div>
-
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-500">
-                        {progress.toFixed(0)}% completed
-                      </span>
-                      <span className="font-semibold text-[#037388]">
-                        ${(goal.targetAmount - goal.savedAmount).toFixed(2)}{" "}
-                        left
-                      </span>
-                    </div>
-
-                    {goal.targetDate && (
-                      <p className="text-xs text-gray-500">
-                        Target date: {goal.targetDate}
-                      </p>
-                    )}
-                    <div className="flex justify-between">
-                      <Button onClick={() => setSelectedGoal(goal)}>
-                        Add money
-                      </Button>
-                      <Button
-                        varient="secondary"
-                        className="text-red-400 flex justify-center item-center gap-6"
-                        onClick={() => handleDelete(goal.id)}
-                      >
-                        <Trash className="w-4 h-auto" />
-                        Delete
-                      </Button>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </>
         )}

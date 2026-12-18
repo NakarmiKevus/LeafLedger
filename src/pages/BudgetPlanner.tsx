@@ -87,6 +87,8 @@ function BudgetPlanner() {
 
   const remainingIncome = totalIncome - totalBudgetAllocated;
 
+  const totalBudget = budgets.length;
+
   return (
     <div className="flex flex-col gap-7">
       <DashboardHead
@@ -139,7 +141,15 @@ function BudgetPlanner() {
               />
             </div>
             <div className="flex flex-col gap-4 bg-gradient-to-r from-[#f4f9f5] to-white border-gray-200 rounded-2xl shadow-sm px-8 py-4">
-              <div className="flex justify-end">
+              <div className="flex justify-between">
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-800">
+                    Budget Planner
+                  </h2>
+                  <span className="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">
+                    {totalBudget} entities
+                  </span>
+                </div>
                 <Button onClick={() => setShowForm(true)}>
                   + Create budget
                 </Button>

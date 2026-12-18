@@ -250,11 +250,7 @@ function Transactions() {
                 </h2>
 
                 <span className="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">
-                  {visibleTransactions.length}
-                  {visibleTransactions.length !== transactions.length
-                    ? ` of ${transactions.length}`
-                    : ""}{" "}
-                  {transactions.length === 1 ? "entry" : "entries"}
+                  {visibleTransactions.length} entities
                 </span>
               </div>
 
