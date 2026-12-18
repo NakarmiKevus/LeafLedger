@@ -16,9 +16,11 @@ import type { SavingGoal } from "../types/savingGoals";
 import { Trash } from "lucide-react";
 import AddSavingAmountForm from "../components/AddSavingAmountForm";
 import BudgetCard from "../components/BudgetCard";
+import { useDate } from "../context/useDate";
 
 function Cashflow() {
   const { user } = useAuth();
+  const { selectedMonth, selectedYear } = useDate();
   const [showForm, setShowForm] = useState(false);
 
   const [savingGoals, setSavingGoals] = useState<SavingGoal[]>([]);
@@ -47,7 +49,18 @@ function Cashflow() {
     fetchingSavingGoals();
   }, [user, showForm]);
 
-  const totalSaving = savingGoals.reduce(
+  const monthName = new Date(selectedYear, selectedMonth - 1).toLocaleString(
+    "en-US",
+    { month: "long" },
+  );
+
+  const filteredSavingGoals = savingGoals.filter((goal) => {
+    if (!goal.targetDate) return false;
+    const [year, month] = goal.targetDate.split("-").map(Number);
+    return month === selectedMonth && year === selectedYear;
+  });
+
+  const totalSaving = filteredSavingGoals.reduce(
     (total, goal) => total + goal.savedAmount,
     0,
   );
@@ -87,24 +100,19 @@ function Cashflow() {
     }
   };
 
-  const totalGoalAmount = savingGoals.reduce(
+  const totalGoalAmount = filteredSavingGoals.reduce(
     (total, goal) => total + goal.targetAmount,
     0,
   );
   const totalTargetAmtLeft = totalGoalAmount - totalSaving;
 
-  const totalSavingGoals = savingGoals.length;
+  const totalSavingGoals = filteredSavingGoals.length;
   return (
     <div className="flex flex-col gap-7 ">
       <DashboardHead
-        title="Savings & cashflow overview"
-        description="No saving pots or cashflow history yet"
+        title="Savings overview"
+        description={`${monthName} ${selectedYear} savings`}
       />
-      <div className="flex flex-col gap-5 px-10">
-        <h2 className="text-xl font-semibold text-gray-800">
-          Cashflow overview
-        </h2>
-      </div>
       <div className="flex flex-col justify-center gap-4 px-10 ">
         {loading ? (
           <p>Loading saving goals</p>
@@ -113,6 +121,17 @@ function Cashflow() {
             src={Saving}
             title="Create your first saving pot"
             description="Set a target for an emergency fund, upcoming trip, or big purchase and add or withdraw money anytime."
+            action={
+              <Button onClick={() => setShowForm(true)}>
+                Create saving pot
+              </Button>
+            }
+          />
+        ) : filteredSavingGoals.length === 0 ? (
+          <EmptyCard
+            src={Saving}
+            title={`No saving pots for ${monthName}`}
+            description={`No saving goals have target dates in ${monthName} ${selectedYear}.`}
             action={
               <Button onClick={() => setShowForm(true)}>
                 Create saving pot
@@ -160,7 +179,7 @@ function Cashflow() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {savingGoals.map((goal) => {
+                {filteredSavingGoals.map((goal) => {
                   const progress =
                     goal.targetAmount > 0
                       ? (goal.savedAmount / goal.targetAmount) * 100
